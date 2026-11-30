@@ -56,6 +56,12 @@ public partial class BigBagUI : BaseBody
         PlayerBigBagSettingPacket.SendMyPlayer();
     }
 
+    public override void UpdatePosition()
+    {
+        base.UpdatePosition();
+        this.ConstrainToScreen(OuterBounds);
+    }
+
     private void RefreshInventory() =>
         ItemGrid?.Items = Main.LocalPlayer.GetModPlayer<DataPlayer>().SuperVault;
 

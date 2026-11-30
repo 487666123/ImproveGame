@@ -62,6 +62,21 @@ public partial class InfiniteBuffController : BaseBody
         }
     }
 
+    public override void UpdatePosition()
+    {
+        base.UpdatePosition();
+        var bounds = OuterBounds;
+        if (SliderContainer is { Invalid: false })
+        {
+            var slider = SliderContainer.OuterBounds;
+            var left = Math.Min(bounds.X, slider.X);
+            var top = Math.Min(bounds.Y, slider.Y);
+            bounds = new Bounds(left, top, Math.Max(bounds.Right, slider.Right) - left,
+                Math.Max(bounds.Bottom, slider.Bottom) - top);
+        }
+        this.ConstrainToScreen(bounds);
+    }
+
     protected override void UpdateStatus(GameTime gameTime)
     {
         base.UpdateStatus(gameTime);
