@@ -274,10 +274,14 @@ public class MinorPatches : ModSystem
         // “草药” 绘制的是否是开花图案
         On_TileDrawing.IsAlchemyPlantHarvestable += TileDrawing_IsAlchemyPlantHarvestable;
         // “草药” 是否可以被 “再生法杖” 收割
+        // tML 2026.10.3.1 恢复了 (bool) 重载，不带类型的 GetMethod 会 AmbiguousMatchException；草药相关逻辑在 (bool, int) 重载里
         MonoModHooks.Modify(
             typeof(Player).GetMethod(
                 nameof(Player.PlaceThing_Tiles_BlockPlacementForAssortedThings),
-                BindingFlags.NonPublic | BindingFlags.Instance), 
+                BindingFlags.NonPublic | BindingFlags.Instance, null, new[] { typeof(bool), typeof(int) }, null)
+            ?? typeof(Player).GetMethod(
+                nameof(Player.PlaceThing_Tiles_BlockPlacementForAssortedThings),
+                BindingFlags.NonPublic | BindingFlags.Instance, null, new[] { typeof(bool) }, null),
             Player_PlaceThing_Tiles_BlockPlacementForAssortedThings
             );
         /* IL_Player.PlaceThing_Tiles_BlockPlacementForAssortedThings +=
