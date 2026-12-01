@@ -274,14 +274,7 @@ public class MinorPatches : ModSystem
         // “草药” 绘制的是否是开花图案
         On_TileDrawing.IsAlchemyPlantHarvestable += TileDrawing_IsAlchemyPlantHarvestable;
         // “草药” 是否可以被 “再生法杖” 收割
-        MonoModHooks.Modify(
-            typeof(Player).GetMethod(
-                nameof(Player.PlaceThing_Tiles_BlockPlacementForAssortedThings),
-                BindingFlags.NonPublic | BindingFlags.Instance), 
-            Player_PlaceThing_Tiles_BlockPlacementForAssortedThings
-            );
-        /* IL_Player.PlaceThing_Tiles_BlockPlacementForAssortedThings +=
-            Player_PlaceThing_Tiles_BlockPlacementForAssortedThings; */
+        IL_Player.PlaceThing_Tiles_BlockPlacementForAssortedThings_bool_int += Player_PlaceThing_Tiles_BlockPlacementForAssortedThings; 
         // “草药” 是否掉落成熟时候物品
         On_WorldGen.IsHarvestableHerbWithSeed += WorldGen_IsHarvestableHerbWithSeed;
         // “南瓜”生长速度
@@ -812,7 +805,8 @@ public class MinorPatches : ModSystem
 
         // 移除原先的KillTile发包
         int startIndex = c.Index;
-        if (!c.TryGotoNext(i => i.Match(OpCodes.Br))) return;
+        if (!c.TryGotoNext(i => i.Match(OpCodes.Br))) 
+            return;
         int endIndex = c.Index;
         c.Index = startIndex;
         c.RemoveRange(endIndex - startIndex);
@@ -895,7 +889,8 @@ public class MinorPatches : ModSystem
 
         // 移除原先的KillTile发包
         startIndex = c.Index;
-        if (!c.TryGotoNext(MoveType.After, i => i.Match(OpCodes.Call))) return;
+        if (!c.TryGotoNext(MoveType.After, i => i.Match(OpCodes.Call))) 
+            return;
         endIndex = c.Index;
         c.Index = startIndex;
         c.RemoveRange(endIndex - startIndex);
