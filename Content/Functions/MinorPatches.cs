@@ -274,8 +274,14 @@ public class MinorPatches : ModSystem
         // “草药” 绘制的是否是开花图案
         On_TileDrawing.IsAlchemyPlantHarvestable += TileDrawing_IsAlchemyPlantHarvestable;
         // “草药” 是否可以被 “再生法杖” 收割
-        IL_Player.PlaceThing_Tiles_BlockPlacementForAssortedThings +=
-            Player_PlaceThing_Tiles_BlockPlacementForAssortedThings;
+        MonoModHooks.Modify(
+            typeof(Player).GetMethod(
+                nameof(Player.PlaceThing_Tiles_BlockPlacementForAssortedThings),
+                BindingFlags.NonPublic | BindingFlags.Instance), 
+            Player_PlaceThing_Tiles_BlockPlacementForAssortedThings
+            );
+        /* IL_Player.PlaceThing_Tiles_BlockPlacementForAssortedThings +=
+            Player_PlaceThing_Tiles_BlockPlacementForAssortedThings; */
         // “草药” 是否掉落成熟时候物品
         On_WorldGen.IsHarvestableHerbWithSeed += WorldGen_IsHarvestableHerbWithSeed;
         // “南瓜”生长速度
