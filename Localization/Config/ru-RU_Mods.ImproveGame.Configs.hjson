@@ -1094,7 +1094,7 @@ UIConfigs: {
 			Выставьте значение на 0, чтобы их скрыть.
 			'''
 	}
-	
+
 	MarkHive: {
 		Label: "[centeritem:ImproveGame/HiveGlobe] 蜂巢图标大小"
 		Tooltip: 在地图上显示的已标记的蜂巢的图标的大小，设为0以隐藏图标
