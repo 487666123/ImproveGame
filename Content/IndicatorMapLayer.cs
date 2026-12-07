@@ -68,7 +68,7 @@ public class IndicatorMapLayer : ModMapLayer
 
         // 蜂巢
         ProcessStructureWithMultiplePositions(ref context, ref text, true, StructureDatas.HivePositions,
-            UIConfigs.Instance.MarkGraniteCave, "Mods.ImproveGame.Items.HiveGlobe.BiomeName", new SpriteFrame(columns, rows, 3, 1));
+            UIConfigs.Instance.MarkHive, "Mods.ImproveGame.Items.HiveGlobe.BiomeName", new SpriteFrame(columns, rows, 3, 1));
     }
 
     private void ProcessStructure(ref MapOverlayDrawContext context, ref string text, bool isUnlocked, Point16 position,
