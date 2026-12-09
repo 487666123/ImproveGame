@@ -83,3 +83,5 @@ ChevyRay的协程类: <https://github.com/ChevyRay/Coroutines>\
 ProjectStarlight.Interchange: <https://github.com/ProjectStarlight/ProjectStarlight.Interchange>\
 Auto Piggy Bank开源链接: <https://github.com/diniamo/auto-piggy-bank>\
 Magic Storage开源链接: <https://github.com/blushiemagic/MagicStorage>
+
+> 本仓库的源代码（.cs）、文档（.md）与构建配置适用 MIT 许可；图像、音频、视频、动画、着色器及美术源文件不在 MIT 许可范围内，其版权归各创作者所有，使用须向原作者申请。
