@@ -10,6 +10,8 @@ English | [简体中文](README.md)
 
 </div>
 
+> This MIT License covers the source code (.cs), documentation (.md) and build configuration. Images, audio, video, animations, shaders and art source files are not covered; their copyright belongs to their respective creators, and permission from the original author is required for use.
+
 ## 📖 简介
 
 **更好的体验** 模组的开发方向主要围绕以下三大模块展开：
