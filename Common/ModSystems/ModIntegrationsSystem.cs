@@ -102,6 +102,7 @@ public class ModIntegrationsSystem : ModSystem
         DoFargowiltasIntegration();
         DoGensokyoIntegration();
         DoRedemptionIntegration();
+        DoSOTSIntegration();
         DoRecipeBrowserIntegration();
         DoLuiafkRebornIntegration();
         DoDialogueTweakIntegration();
@@ -285,6 +286,25 @@ public class ModIntegrationsSystem : ModSystem
         
     }
 
+    private static void DoSOTSIntegration()
+    {
+        if (!ModLoader.TryGetMod("SOTS", out Mod sots))
+            return;
+
+        AddBuffIntegration(sots, "DigitalDisplay", true, "CyberneticEnhancements");
+
+        // SOTS 的补剂（Tonic）：Item.buffType 只是饮用时 1 秒的视觉用减益，真正的效果写在 UseItem 里手动 AddBuff，
+        // GetItemBuffTypes 的 60 秒门槛和通用筛选都拿不到，这里手动登记它们真正提供的增益。
+        AddPotionIntegration(sots, "BlazingTonic", "Bluefire", BuffID.Inferno, BuffID.ObsidianSkin, BuffID.MagicPower);
+        AddPotionIntegration(sots, "BlightfulTonic", "GoodVibes", BuffID.Ironskin, BuffID.Swiftness, BuffID.Regeneration);
+        AddPotionIntegration(sots, "GlacialTonic", "Brittle", BuffID.Warmth, BuffID.Titan, BuffID.ManaRegeneration);
+        AddPotionIntegration(sots, "SeismicTonic", "SoulAccess", BuffID.Ironskin, BuffID.Endurance, "Roughskin");
+        AddPotionIntegration(sots, "AbyssalTonic", "RippleBuff", BuffID.Gills, BuffID.Flipper, BuffID.Calm);
+        AddPotionIntegration(sots, "HereticTonic", "Nightmare", BuffID.Rage, BuffID.Wrath, BuffID.AmmoReservation);
+        AddPotionIntegration(sots, "StarlightTonic", "Assassination", BuffID.MagicPower, BuffID.Heartreach, BuffID.ManaRegeneration);
+        AddPotionIntegration(sots, "EtherealTonic", "Harmony", BuffID.Lifeforce, BuffID.Regeneration, BuffID.MagicPower);
+    }
+
     private static void DoDialogueTweakIntegration()
     {
         if (!ModLoader.TryGetMod("DialogueTweak", out Mod dialogueTweak))
@@ -343,6 +363,27 @@ public class ModIntegrationsSystem : ModSystem
         if (isPlaceable)
             ModdedPlaceableItemBuffs[item.Type] = buffs;
         else
+            ModdedPotionBuffs[item.Type] = buffs;
+    }
+
+    /// <summary>
+    /// 登记药水类物品的增益（不受 60 秒持续时间门槛限制）。
+    /// <br>buffIDOrName 填 int（原版或任意 Buff ID）或 string（本模组的 ModBuff 名）。</br>
+    /// </summary>
+    private static void AddPotionIntegration(Mod mod, string itemName, params object[] buffIDOrName)
+    {
+        if (!TryFindContent<ModItem>(mod, itemName, out var item, nameof(AddPotionIntegration)))
+            return;
+
+        List<int> buffs = [];
+        foreach (object obj in buffIDOrName)
+        {
+            if (obj is int buffID) buffs.Add(buffID);
+            if (obj is string buffName && TryFindContent<ModBuff>(mod, buffName, out var buff, nameof(AddPotionIntegration)))
+                buffs.Add(buff.Type);
+        }
+
+        if (buffs.Count > 0)
             ModdedPotionBuffs[item.Type] = buffs;
     }
 
