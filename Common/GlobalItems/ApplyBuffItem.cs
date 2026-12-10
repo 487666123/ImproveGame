@@ -72,9 +72,6 @@ public class ApplyBuffItem : GlobalItem
                 // 其他Mod的，自行添加了引用
                 if (ModIntegrationsSystem.ModdedPotionBuffs.TryGetValue(item.type, out List<int> buffTypes))
                     buffs.AddRange(buffTypes);
-                // 短时限药水（持续不到 60 秒的增益药水，例如 SOTS 补剂、蜂蜜瓶），原版门槛会把它们全部排除
-                if (buffs.Count == 0 && IsShortDurationPotion(item))
-                    buffs.Add(item.buffType);
                 if (buffs.Count > 0)
                 {
                     _potionToBuffs[item.type] = buffs;
@@ -100,27 +97,6 @@ public class ApplyBuffItem : GlobalItem
         }
 
         return [];
-    }
-
-    private const int ShortPotionMinBuffTime = 2 * 60;
-    private const int ShortPotionMaxBuffTime = 60 * 60;
-
-    /// <summary>
-    /// 判断物品是否为「短时限药水」：使用后提供持续时间不足 60 秒的增益。
-    /// <br>会给出减益的物品、原版食物、饰品、时装、弹药和可放置物品都不算，避免把一次性负面药水当成无限增益。</br>
-    /// </summary>
-    public static bool IsShortDurationPotion(Item item)
-    {
-        if (item.buffType <= 0 || item.buffTime < ShortPotionMinBuffTime || item.buffTime >= ShortPotionMaxBuffTime)
-            return false;
-
-        if (!item.consumable) return false;
-        if (Main.debuff[item.buffType]) return false;
-        if (item.type < ItemID.Sets.IsFood.Length && ItemID.Sets.IsFood[item.type]) return false;
-        if (item.accessory || item.vanity || item.ammo > 0) return false;
-        if (item.createTile != -1 || item.createWall != -1) return false;
-
-        return true;
     }
 
     public static bool IsBuffTileItem(Item item, out List<int> buffTypes)
