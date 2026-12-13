@@ -241,6 +241,7 @@ public class ModIntegrationsSystem : ModSystem
         if (!ModLoader.TryGetMod("Fargowiltas", out Mod fargowiltas))
             return;
 
+        AddBuffIntegration(fargowiltas, "Semistation", true, "Semistation");
         AddBuffIntegration(fargowiltas, "Omnistation", true, "Omnistation");
         AddBuffIntegration(fargowiltas, "Omnistation2", true, "Omnistation");
 
