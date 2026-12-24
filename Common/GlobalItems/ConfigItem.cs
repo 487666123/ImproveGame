@@ -34,7 +34,8 @@ namespace ImproveGame.Common.GlobalItems
                 return false;
             return base.CanUseItem(item, player);
         }
-        public override void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
+        public override void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
+            Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
         {
             if (item.ModItem is IConditionItem config && !config.UseCondition.IsMet())
             {

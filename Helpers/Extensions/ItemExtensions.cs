@@ -443,7 +443,7 @@ public static class ItemExtensions
             : 1f;
         Vector2 origin = frame.Size() / 2f;
         if (ItemLoader.PreDrawInInventory(item, sb, center, frame, item.GetAlpha(lightColor),
-                item.GetColor(lightColor), origin, itemScale))
+                item.GetColor(lightColor), origin, itemScale, SpriteEffects.None))
         {
             sb.Draw(texture2D, center, frame, item.GetAlpha(lightColor), 0f, origin, itemScale,
                 SpriteEffects.None, 0f);
@@ -453,7 +453,7 @@ public static class ItemExtensions
         }
 
         ItemLoader.PostDrawInInventory(item, sb, center, frame, item.GetAlpha(lightColor),
-            item.GetColor(lightColor), origin, itemScale);
+            item.GetColor(lightColor), origin, itemScale, SpriteEffects.None);
 
         if (ItemID.Sets.TrapSigned[item.type])
             Main.spriteBatch.Draw(TextureAssets.Wire.Value, center + new Vector2(14f) * itemScale,

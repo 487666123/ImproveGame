@@ -330,7 +330,7 @@ public class ImproveItem : GlobalItem, IItemOverrideHover, IItemMiddleClickable
     }
 
     public override bool PreDrawInInventory(Item item, SpriteBatch sb, Vector2 position, Rectangle frame,
-        Color drawColor, Color itemColor, Vector2 origin, float scale)
+        Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
     {
         if (ApplyBuffItem.IsItemAvailable(item))
         {
@@ -341,7 +341,7 @@ public class ImproveItem : GlobalItem, IItemOverrideHover, IItemMiddleClickable
     }
 
     public override void PostDrawInInventory(Item item, SpriteBatch sb, Vector2 position, Rectangle frame,
-        Color drawColor, Color itemColor, Vector2 origin, float scale)
+        Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
     {
         if (ApplyBuffItem.IsItemAvailable(item))
         {

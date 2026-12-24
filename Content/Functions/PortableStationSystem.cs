@@ -200,7 +200,7 @@ internal class PortableStationSystem : ModSystem
     private static void CheckChainedStations(int tileType, Player player)
     {
         player.adjTile[tileType] = true;
-        var liquidSources = TileID.Sets.CountsAsLiquidSourceForCrafting[tileType];
+        var liquidSources = TileID.Sets.CountsAsLiquidForCrafting[tileType];
         var adjacentLiquids = player.adjLiquid;
         for (int liquidType = 0; liquidType < liquidSources.Length; liquidType++)
         {

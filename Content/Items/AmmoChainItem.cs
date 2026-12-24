@@ -75,11 +75,10 @@ public class AmmoChainItem : ModItem
     }
 
     public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor,
-        Color itemColor,
-        Vector2 origin, float scale)
+        Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
     {
         Item.color = Chain.Color;
-        return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+        return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
     }
     public override bool PreDrawInWorld(WorldItem item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation,
         ref float scale,
