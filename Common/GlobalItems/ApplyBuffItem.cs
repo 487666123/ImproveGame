@@ -115,8 +115,6 @@ public class ApplyBuffItem : GlobalItem
     // 物品消耗
     public override bool ConsumeItem(Item item, Player player)
     {
-        if (item.ModItem?.Mod.Name is "Everglow") return base.ConsumeItem(item, player);
-
         if (ImproveConfigs.Instance.NoConsume_Potion && !ModIntegrationsSystem.ModdedInfBuffsIgnore.Contains(item.type) &&
             item.stack >= ImproveConfigs.Instance.NoConsume_PotionRequirement &&
             !ModIntegrationsSystem.ModdedInfBuffsConsume.Contains(item.type) &&
